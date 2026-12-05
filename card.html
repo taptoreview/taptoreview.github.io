@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1c1c">
+<title>Himmatpreet Singh</title>
+<style>
+:root{--bg:#1c1c1c;--ink:#efe9e1;--mut:#b9b2a8;--line:#efe9e1}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:22px 18px;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.frame{position:relative;width:100%;max-width:360px;border:1px solid var(--line);border-radius:180px 180px 18px 18px;padding:34px 22px 28px;text-align:center}
+.spark{position:absolute;color:var(--ink);font-size:16px;line-height:1}
+.s1{top:46px;right:34px}.s2{top:150px;left:30px;font-size:12px}
+.photo{position:relative;width:150px;height:190px;margin:0 auto 18px;border-radius:75px 75px 0 0;overflow:hidden;background:#d9d4cc;display:grid;place-items:center}
+.photo span{font:300 46px Georgia,"Times New Roman",serif;color:#1c1c1c;letter-spacing:2px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{margin:0;font:300 2rem/1.1 Georgia,"Times New Roman",serif;letter-spacing:.5px}
+.role{margin:8px 0 24px;color:var(--mut);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+.row{position:relative;padding:0 16px;margin-top:12px}
+.row::before{content:"\2726";position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:11px}
+.row.r::before{left:auto;right:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ink);color:#1c1c1c}
+.btn small{font-size:.72rem;font-weight:400;letter-spacing:.04em;text-transform:none;opacity:.8}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#note{margin:16px 0 0;font-size:.8rem;color:var(--mut);min-height:1.2em}
+</style>
+</head>
+<body>
+<main class="frame">
+  <span class="spark s1" aria-hidden="true">&#10022;</span>
+  <span class="spark s2" aria-hidden="true">&#10022;</span>
+
+  <div class="photo">
+    <span aria-hidden="true">HS</span>
+    <img src="photo.jpg" alt="" onerror="this.remove()">
+  </div>
+  <h1>Himmatpreet Singh</h1>
+  <p class="role">AR &amp; 3D Creator &middot; Patiala</p>
+
+  <div class="row"><button class="btn main" id="save" type="button">Save contact</button></div>
+  <div class="row r"><a class="btn" href="tel:+918968679854">Call <small>8968679854</small></a></div>
+  <div class="row"><a class="btn" href="https://wa.me/918968679853" target="_blank" rel="noopener">WhatsApp <small>8968679853</small></a></div>
+  <div class="row r"><a class="btn" href="https://www.instagram.com/ar_studio_main" target="_blank" rel="noopener">Instagram <small>@ar_studio_main</small></a></div>
+
+  <p id="note"></p>
+</main>
+
+<script>
+const C = {
+  first: "Himmatpreet", last: "Singh",
+  title: "AR & 3D Creator",
+  phone: "+918968679854",
+  wa: "+918968679853",
+  insta: "https://www.instagram.com/ar_studio_main"
+};
+
+function vcard(){
+  return [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:" + C.last + ";" + C.first + ";;;",
+    "FN:" + C.first + " " + C.last,
+    "TITLE:" + C.title,
+    "TEL;TYPE=CELL,VOICE:" + C.phone,
+    "TEL;TYPE=CELL:" + C.wa,
+    "URL:" + C.insta,
+    "END:VCARD"
+  ].join("\r\n");
+}
+
+document.getElementById("save").onclick = () => {
+  const blob = new Blob([vcard()], { type: "text/vcard;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Himmatpreet-Singh.vcf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  document.getElementById("note").textContent = "Open the downloaded file and tap Save.";
+};
+
+if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+  document.getElementById("note").textContent = "If Save contact does not work, open this page in Chrome or Safari.";
+}
+</script>
+</body>
+</html>

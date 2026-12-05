@@ -15,7 +15,6 @@ const LINKS = {
   "007": "https://taptoreview.github.io/hk.html",
   "008": "https://taptoreview.github.io/blue-generation.html"
 };
-};
 const id = new URLSearchParams(location.search).get("c");
 const url = LINKS[id];
 if (url && /^https:\/\//.test(url)) location.replace(url);
@@ -38,3 +37,4 @@ document.getElementById("m").textContent = id ? "This card is not active yet" : 
 </script>
 </body>
 </html>
+

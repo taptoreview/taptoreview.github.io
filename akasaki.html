@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#064d2e">
+<title>Akasaki Electronics and Repair</title>
+<style>
+:root{--green:#064d2e;--deep:#03361f;--cream:#fdf3c8;--ink:#064d2e}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--cream);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% 0%,#0b6b41 0%,var(--green) 48%,var(--deep) 100%) fixed;display:flex;justify-content:center;padding:28px 20px;padding-top:calc(34px + env(safe-area-inset-top,0px));padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+main{width:100%;max-width:340px;text-align:center}
+.logo{width:96px;height:auto;margin:0 auto 6px;display:block}
+h1{margin:0;font:800 3rem/1 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.tag{margin:14px auto 6px;max-width:290px;font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.45}
+.handle{margin:0 0 24px;color:#e4dcae;font-size:.92rem}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:12px;padding:10px 16px 10px 58px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font:inherit;font-size:.88rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.btn svg,.btn .g{position:absolute;left:20px;top:50%;width:28px;height:28px;transform:translateY(-50%)}
+.btn .g{display:grid;place-items:center;font-size:28px;font-weight:900;font-family:Arial,Helvetica,sans-serif}
+.btn:active{filter:brightness(.96)}
+.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#note{margin:16px 0 0;min-height:1.3em;font-size:.88rem;color:var(--cream)}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 120 150" fill="none" stroke="#fdf3c8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Akasaki logo">
+    <path d="M38 24c0-9 5-14 12-14 4 0 7 2 10 5 3-3 6-5 10-5 7 0 12 5 12 14"/>
+    <rect x="14" y="26" width="92" height="116" rx="26"/>
+    <path d="M42 126h36"/>
+    <text x="43" y="95" font-family="Georgia,'Times New Roman',serif" font-size="62" font-weight="700" fill="#fdf3c8" stroke="none">a</text>
+    <path d="M92 66l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fdf3c8" stroke="none"/>
+  </svg>
+  <h1>Akasaki</h1>
+  <p class="tag">Buy all your dream mobile &amp; electronic items at easy EMI&rsquo;s</p>
+  <p class="handle">@akasakitelecomtripuri</p>
+
+  <a class="btn" href="https://www.instagram.com/akasakitelecomtripuri" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>
+    Instagram
+  </a>
+
+  <a class="btn" href="https://wa.me/919056816181" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M16 4C9.4 4 4 9.2 4 15.7c0 2.3.7 4.4 1.9 6.2L4.5 28l6.3-1.6c1.5.8 3.3 1.3 5.2 1.3 6.6 0 12-5.2 12-11.7S22.6 4 16 4z"/><path d="M11.5 10.5c-.4 3.8 2.9 8.2 7.7 9.5l1.8-1.8-2.4-1.7-1.2 1c-1.5-.7-2.7-1.9-3.3-3.4l1-1.2-1.7-2.4z" fill="currentColor" stroke="none"/></svg>
+    WhatsApp
+  </a>
+
+  <button class="btn" id="save" type="button">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="10" r="6"/><path d="M4 28c0-6.6 5-10.5 12-10.5S28 21.4 28 28z"/></svg>
+    Save Contact
+  </button>
+
+  <a class="btn" href="https://maps.app.goo.gl/q9ksQQEDkgnUKWYA7" target="_blank" rel="noopener">
+    <span class="g" aria-hidden="true">G</span>
+    Google Review
+  </a>
+
+  <p id="note" role="status"></p>
+</main>
+
+<script>
+const C = {
+  name: "Akasaki Electronics and Repair",
+  phone: "+919056816181",
+  insta: "https://www.instagram.com/akasakitelecomtripuri"
+};
+const note = document.getElementById("note");
+
+function vcard(){
+  return [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:" + C.name + ";;;;",
+    "FN:" + C.name,
+    "ORG:" + C.name,
+    "X-ABShowAs:COMPANY",
+    "TEL;TYPE=CELL,VOICE:" + C.phone,
+    "URL:" + C.insta,
+    "END:VCARD"
+  ].join("\r\n");
+}
+
+document.getElementById("save").onclick = () => {
+  const blob = new Blob([vcard()], { type: "text/vcard;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Akasaki-Electronics-and-Repair.vcf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  note.textContent = "Open the downloaded file and tap Save.";
+};
+
+if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+  note.textContent = "If Save Contact does not work, open this page in Chrome or Safari.";
+}
+</script>
+</body>
+</html>

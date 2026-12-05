@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Review</title>
+<script>
+// Copy the same entries you already have on the old site's index.html.
+// From now on ALL changes happen here, never on the old site.
+const LINKS = {
+  "001": "",   // e.g. "https://tapreview.github.io/techshop.html"
+  "002": "",
+  "003": ""
+};
+const id = new URLSearchParams(location.search).get("c");
+const url = LINKS[id];
+if (url && /^https:\/\//.test(url)) location.replace(url);
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;font-family:system-ui,sans-serif;background:#0b0b0b;color:#efe3c0}
+.n{font-size:72px;font-weight:800;letter-spacing:4px}
+.s{font-size:18px;opacity:.7}
+</style>
+</head>
+<body>
+<div>
+  <div class="s">Tap Review</div>
+  <div class="n" id="n">-</div>
+  <div class="s" id="m"></div>
+</div>
+<script>
+document.getElementById("n").textContent = id || "";
+document.getElementById("m").textContent = id ? "This card is not active yet" : "Welcome";
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card and QR maker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebf1;color:#14213d;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ui{max-width:560px;margin:0 auto;padding:16px}
+.ui h1{font-size:1.25rem;margin:0 0 4px}
+.ui p{margin:0 0 14px;color:#5b6478;font-size:.9rem}
+.ctl{display:grid;gap:10px;background:#fff;border:1px solid #d9dde8;border-radius:12px;padding:14px;margin-bottom:12px}
+.ctl h2{margin:0;font-size:.95rem}
+label{display:grid;gap:4px;font-size:.85rem;color:#5b6478}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #d9dde8;border-radius:8px;width:100%;background:#fff;color:#14213d}
+textarea{min-height:110px;resize:vertical}
+input[type=color]{padding:2px;height:42px;cursor:pointer}
+input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.row5 label{font-size:.7rem;text-align:center}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{display:flex;align-items:center;gap:6px;font-size:.88rem;color:#14213d}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:11px 16px;border:0;border-radius:8px;background:#1a56db;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#1a56db;border:1px solid #1a56db}
+#err{color:#c0392b;font-weight:600}
+#info{font-size:.82rem;color:#b45309}
+.hint{font-size:.82rem;color:#5b6478;margin:4px 0 0}
+#sheetwrap{overflow-x:auto}
+#sheets{margin:14px auto 30px;width:fit-content;zoom:var(--z,1)}
+.page,.qpage{width:210mm;height:297mm;background:#fff;margin:0 auto 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.page{padding:12mm 17mm;display:grid;grid-template-columns:repeat(2,85.6mm);grid-auto-rows:54mm;gap:4mm;justify-content:center;align-content:start}
+.qpage{padding:10mm 0;display:grid;justify-content:center;align-content:start}
+.qcell{text-align:center;padding:3mm;overflow:hidden}
+.qcell canvas{display:block;margin:0 auto;cursor:pointer}
+.qcell div{margin-top:1mm;font:600 3.2mm Arial,sans-serif;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot{position:relative;width:85.6mm;height:54mm}
+.slot canvas{width:100%;height:100%;display:block;cursor:pointer}
+.slot .rm{position:absolute;top:1.5mm;right:1.5mm;width:7mm;height:7mm;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
+.add{width:85.6mm;height:54mm;border:.5mm dashed #9aa3b8;border-radius:3mm;display:grid;place-items:center;text-align:center;color:#5b6478;font-weight:600;cursor:pointer;background:#f8f9fc}
+.add small{display:block;font-weight:400;font-size:.75rem}
+@media print{
+  body{background:#fff}
+  .ui{display:none}
+  #sheetwrap{overflow:visible}
+  #sheets{zoom:1;margin:0;width:auto}
+  .page,.qpage{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  .add,.rm{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<div class="ui">
+  <h1>Card and QR maker</h1>
+  <p>One tool: universal cards, numbered QR codes, or a QR for any link.</p>
+
+  <div class="ctl">
+    <h2>What do you want to make?</h2>
+    <select id="mode">
+      <option value="cards">Cards (with QR, tap and scan)</option>
+      <option value="qrnum">QR codes only (numbered 001, 002...)</option>
+      <option value="qrlink">QR for any link (simple)</option>
+    </select>
+  </div>
+
+  <div class="ctl" data-m="cards,qrnum">
+    <h2>1. Numbers</h2>
+    <label>Redirect link (your site)
+      <input id="base" value="https://taptoreview.github.io/" inputmode="url">
+    </label>
+    <div class="row">
+      <label>Start no.<input id="start" type="number" min="1" value="1"></label>
+      <label>How many<input id="count" type="number" min="0" max="60" value="8"></label>
+    </div>
+    <div class="checks"><label><input type="checkbox" id="shownum" checked> Show the number (001, 002...)</label></div>
+  </div>
+
+  <div class="ctl" data-m="qrlink">
+    <h2>1. Your links</h2>
+    <label>One link per line. To add a name use: Name | https://link
+      <textarea id="links" placeholder="Shop | https://maps.app.goo.gl/xxxx&#10;https://www.instagram.com/yourpage"></textarea>
+    </label>
+  </div>
+
+  <div class="ctl">
+    <h2>2. Colours</h2>
+    <label data-m="cards">Ready theme
+      <select id="theme">
+        <option value="green">Green and cream</option>
+        <option value="blue">Blue</option>
+        <option value="blackgold">Black and gold</option>
+        <option value="purple">Purple</option>
+        <option value="light">Light</option>
+        <option value="custom">Custom (my own colours)</option>
+      </select>
+    </label>
+    <div class="row5">
+      <label data-m="cards">Back 1<input type="color" id="b1"></label>
+      <label data-m="cards">Back 2<input type="color" id="b2"></label>
+      <label data-m="cards">Text<input type="color" id="ink"></label>
+      <label>QR box<input type="color" id="plate"></label>
+      <label>QR dots<input type="color" id="qr"></label>
+    </div>
+    <div class="hint">Keep QR dots dark and the QR box light, so it scans.</div>
+  </div>
+
+  <div class="ctl" data-m="qrnum,qrlink">
+    <h2>3. QR options</h2>
+    <div class="row">
+      <label>QR size (cm)<input id="qsize" type="number" min="1.5" max="10" step="0.5" value="4"></label>
+      <label>Logo in the middle
+        <select id="qlogo">
+          <option value="none">No logo</option>
+          <option value="google">Google G</option>
+          <option value="instagram">Instagram</option>
+          <option value="upload">My own image</option>
+        </select>
+      </label>
+    </div>
+    <label id="qlogorow" style="display:none">Logo image (PNG with transparent background is best)
+      <input type="file" id="qlogofile" accept="image/*">
+    </label>
+    <div class="row">
+      <div class="checks"><label><input type="checkbox" id="tint"> Single colour logo</label></div>
+      <label>Logo colour<input type="color" id="logocol" value="#000000"></label>
+    </div>
+    <div class="hint">With a logo, keep the QR at least 2.5 cm and scan-test before printing.</div>
+  </div>
+
+  <div class="ctl" data-m="cards">
+    <h2>3. Custom card design</h2>
+    <div class="row">
+      <label>Big text (use | for new line)<input id="head" value="TAP OR|SCAN"></label>
+      <label>Small text (use | for new line)<input id="sub" value="Review · Follow|Chat · Save contact"></label>
+    </div>
+    <div class="row">
+      <label>QR position
+        <select id="layout"><option value="left">Left</option><option value="right">Right</option></select>
+      </label>
+      <label>Footer text (optional)<input id="foot" placeholder="e.g. Made in Patiala"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="cg" checked> Google</label>
+      <label><input type="checkbox" id="cig" checked> Instagram</label>
+      <label><input type="checkbox" id="cwa" checked> WhatsApp</label>
+      <label><input type="checkbox" id="cme" checked> Contact</label>
+      <label><input type="checkbox" id="cnfc" checked> Tap waves</label>
+    </div>
+    <label>Logo on card (optional)
+      <input type="file" id="logo" accept="image/*">
+    </label>
+  </div>
+
+  <div class="ctl" data-m="cards">
+    <h2>4. Your own designs</h2>
+    <div class="btns"><button id="addown" type="button">+ Add my design(s)</button><button class="alt" id="clearown" type="button">Remove all mine</button></div>
+    <label>How to fit your image on the card
+      <select id="fitmode">
+        <option value="fill">Fill the card (edges may be cropped)</option>
+        <option value="whole">Keep the whole image (adds background)</option>
+      </select>
+    </label>
+    <div class="hint">Auto-resized to 85.6 x 54 mm at 300 dpi. They fill the empty slots after your cards.</div>
+    <input type="file" id="ownfile" accept="image/*" multiple hidden>
+  </div>
+
+  <div class="ctl">
+    <div class="btns">
+      <button id="go">Make</button>
+      <button id="print">Print / Save PDF</button>
+      <button class="alt" id="dlsheet" type="button">Download sheet (PNG)</button>
+    </div>
+    <label>Preview size on screen (print size does not change)
+      <select id="zoomsel"><option value="1">Fit screen</option><option value="2">Bigger (2x)</option><option value="3">Biggest (3x)</option></select>
+    </label>
+    <div class="row" data-m="cards,qrnum">
+      <label>Download one, no.<input id="one" type="number" min="1" value="1"></label>
+      <label>&nbsp;<button class="alt" id="dl" type="button">Download PNG</button></label>
+    </div>
+    <div id="err"></div>
+    <div id="info"></div>
+    <div class="hint">Tap any card or QR on the sheet to download it. PDF: tap Print, choose "Save as PDF", A4, scale 100%, margins None.</div>
+  </div>
+</div>
+<div id="sheetwrap"><div id="sheets"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(3, "0");
+const S = 1011 / 85.6;
+let logoImg = null, qLogoImg = null, mine = [], items = [], layoutQ = null;
+
+const THEMES = {
+  green:     { b1:"#0b6b41", b2:"#03361f", ink:"#fdf3c8", plate:"#fdf3c8", qr:"#064d2e" },
+  blue:      { b1:"#1f5bff", b2:"#072a9a", ink:"#ffffff", plate:"#eef3ff", qr:"#0b1f5c" },
+  blackgold: { b1:"#2a2a2a", b2:"#000000", ink:"#e8d9a6", plate:"#f5e9c0", qr:"#111111" },
+  purple:    { b1:"#6a1b9a", b2:"#2a0a40", ink:"#ffffff", plate:"#f5ecfb", qr:"#2a0a40" },
+  light:     { b1:"#f6f1e7", b2:"#e8dfca", ink:"#14213d", plate:"#ffffff", qr:"#14213d" }
+};
+const KEYS = ["b1","b2","ink","plate","qr"];
+function applyTheme(n){ const t = THEMES[n]; if (t) KEYS.forEach(k => $(k).value = t[k]); }
+
+function lum(hex){
+  const v = [1,3,5].map(i => parseInt(hex.substr(i,2),16)/255)
+    .map(c => c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4));
+  return 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2];
+}
+function rr(x, l, t, w, h, r){
+  x.beginPath();
+  x.moveTo(l+r, t);
+  x.arcTo(l+w, t, l+w, t+h, r);
+  x.arcTo(l+w, t+h, l, t+h, r);
+  x.arcTo(l, t+h, l, t, r);
+  x.arcTo(l, t, l+w, t, r);
+  x.closePath();
+}
+
+/* ---------- icons ---------- */
+const P = {
+  ig:  new Path2D("M11 4h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z"),
+  igc: new Path2D("M21.5 16a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"),
+  wa:  new Path2D("M16 4C9.4 4 4 9.2 4 15.7c0 2.3.7 4.4 1.9 6.2L4.5 28l6.3-1.6c1.5.8 3.3 1.3 5.2 1.3 6.6 0 12-5.2 12-11.7S22.6 4 16 4z"),
+  me:  new Path2D("M4 28c0-6.6 5-10.5 12-10.5S28 21.4 28 28z"),
+  w1:  new Path2D("M8 14c4 3.5 4 8.5 0 12"),
+  w2:  new Path2D("M15 9c7 6 7 16 0 22"),
+  w3:  new Path2D("M22 4c10 8.5 10 23.5 0 32")
+};
+function chip(x, cx, cy, kind, ink){
+  x.save();
+  x.strokeStyle = ink; x.fillStyle = ink; x.lineWidth = 0.3;
+  x.beginPath(); x.arc(cx, cy, 3.5, 0, Math.PI*2); x.stroke();
+  if (kind === "g"){
+    x.font = "900 3.6px Arial, Helvetica, sans-serif";
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText("G", cx, cy + 0.2);
+  } else {
+    x.translate(cx - 2, cy - 2); x.scale(4/32, 4/32);
+    x.lineJoin = "round";
+    if (kind === "ig"){ x.lineWidth = 2.8; x.stroke(P.ig); x.stroke(P.igc); x.beginPath(); x.arc(23, 9, 1.4, 0, Math.PI*2); x.fill(); }
+    else if (kind === "wa"){ x.lineWidth = 2.6; x.stroke(P.wa); }
+    else if (kind === "me"){ x.beginPath(); x.arc(16, 10, 6, 0, Math.PI*2); x.fill(); x.fill(P.me); }
+  }
+  x.restore();
+}
+function waves(x, left, top, size, ink){
+  x.save();
+  x.translate(left, top); x.scale(size/40, size/40);
+  x.strokeStyle = ink; x.lineWidth = 3.4; x.lineCap = "round";
+  x.stroke(P.w1); x.stroke(P.w2); x.stroke(P.w3);
+  x.restore();
+}
+function googleG(x, cx, cy, s, col){
+  const r = s * 0.36, w = s * 0.2;
+  x.lineWidth = w; x.lineCap = "butt";
+  const arc = (c, a, b) => { x.strokeStyle = col || c; x.beginPath(); x.arc(cx, cy, r, a*Math.PI/180, b*Math.PI/180); x.stroke(); };
+  arc("#EA4335", 222, 318); arc("#FBBC05", 132, 222); arc("#34A853", 48, 132); arc("#4285F4", 0, 48);
+  x.fillStyle = col || "#4285F4";
+  x.fillRect(cx, cy - w / 2, r + w / 2, w);
+}
+function insta(x, cx, cy, s, col, dark){
+  const l = cx - s / 2, t = cy - s / 2;
+  const g = x.createLinearGradient(l, t + s, l + s, t);
+  g.addColorStop(0, "#FEDA75"); g.addColorStop(.35, "#FA7E1E"); g.addColorStop(.6, "#D62976"); g.addColorStop(1, "#4F5BD5");
+  const ink = col && lum(col) > 0.6 ? dark : "#fff";
+  x.fillStyle = col || g; rr(x, l, t, s, s, s * 0.28); x.fill();
+  x.strokeStyle = ink; x.lineWidth = s * 0.08;
+  rr(x, l + s * 0.17, t + s * 0.17, s * 0.66, s * 0.66, s * 0.2); x.stroke();
+  x.beginPath(); x.arc(cx, cy, s * 0.16, 0, 7); x.stroke();
+  x.fillStyle = ink; x.beginPath(); x.arc(l + s * 0.7, t + s * 0.3, s * 0.05, 0, 7); x.fill();
+}
+
+/* ---------- options ---------- */
+function opts(){
+  return {
+    b1:$("b1").value, b2:$("b2").value, ink:$("ink").value, plate:$("plate").value, qr:$("qr").value,
+    layout:$("layout").value, head:$("head").value, sub:$("sub").value, foot:$("foot").value.trim(),
+    chips:{ g:$("cg").checked, ig:$("cig").checked, wa:$("cwa").checked, me:$("cme").checked },
+    nfc:$("cnfc").checked, showNum:$("shownum").checked,
+    qlogo:$("qlogo").value, tint:$("tint").checked, logocol:$("logocol").value
+  };
+}
+
+/* ---------- QR only ---------- */
+function drawQR(text, o){
+  const type = o.qlogo;
+  const qr = qrcode(0, type === "none" ? "M" : "H");
+  qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), cell = 12, m = 4, size = (n + m*2) * cell;
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const x = c.getContext("2d");
+  x.fillStyle = o.plate; x.fillRect(0, 0, size, size);
+  x.fillStyle = o.qr;
+  for (let r = 0; r < n; r++)
+    for (let k = 0; k < n; k++)
+      if (qr.isDark(r, k)) x.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
+  if (type !== "none"){
+    const pl = size * 0.24, cx = size / 2, cy = size / 2, s = pl * 0.72;
+    const col = o.tint ? o.logocol : null;
+    x.fillStyle = col && lum(col) > 0.6 ? o.qr : "#fff";
+    rr(x, cx - pl/2, cy - pl/2, pl, pl, pl * 0.18); x.fill();
+    if (type === "google") googleG(x, cx, cy, s, col);
+    else if (type === "instagram") insta(x, cx, cy, s, col, o.qr);
+    else if (type === "upload" && qLogoImg){
+      let img = qLogoImg;
+      if (col){
+        const t = document.createElement("canvas"); t.width = qLogoImg.width; t.height = qLogoImg.height;
+        const tx = t.getContext("2d"); tx.drawImage(qLogoImg, 0, 0);
+        tx.globalCompositeOperation = "source-in"; tx.fillStyle = col; tx.fillRect(0, 0, t.width, t.height);
+        img = t;
+      }
+      const k = Math.min(s / img.width, s / img.height), w = img.width * k, h = img.height * k;
+      x.drawImage(img, cx - w/2, cy - h/2, w, h);
+    }
+  }
+  return c;
+}
+
+/* ---------- card ---------- */
+function drawCard(id, url, o){
+  const c = document.createElement("canvas");
+  c.width = 1011; c.height = 638;
+  const x = c.getContext("2d");
+  x.scale(S, S);
+  const W = 85.6, H = 54;
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, o.b1); g.addColorStop(1, o.b2);
+  x.fillStyle = g; rr(x, 0, 0, W, H, 3); x.fill();
+  if (lum(o.b1) > 0.7){ x.strokeStyle = "#c9c2b0"; x.lineWidth = 0.3; rr(x, 0.15, 0.15, W-0.3, H-0.3, 3); x.stroke(); }
+
+  const plate = 26, qrSize = 22, pad4 = 4;
+  const plateX = o.layout === "left" ? pad4 : W - pad4 - plate;
+  const blockH = plate + (o.showNum ? 4.2 : 0);
+  const plateY = (H - blockH) / 2;
+  x.fillStyle = o.plate; rr(x, plateX, plateY, plate, plate, 2); x.fill();
+  const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+  const n = qr.getModuleCount(), m = qrSize / n;
+  const qx = plateX + (plate - qrSize)/2, qy = plateY + (plate - qrSize)/2;
+  x.fillStyle = o.qr;
+  for (let r = 0; r < n; r++)
+    for (let k = 0; k < n; k++)
+      if (qr.isDark(r, k)) x.fillRect(qx + k*m - 0.01, qy + r*m - 0.01, m + 0.02, m + 0.02);
+  if (o.showNum){
+    x.fillStyle = o.ink; x.font = "800 2.7px Arial, Helvetica, sans-serif";
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.fillText("NO. " + id, plateX + plate/2, plateY + plate + 3.6);
+  }
+
+  const bl = o.layout === "left" ? pad4 + plate + 3.5 : pad4;
+  const br = o.layout === "left" ? W - pad4 : W - pad4 - plate - 3.5;
+  const hl = o.head.split("|").filter(s => s.trim() !== "");
+  const sl = o.sub.split("|").filter(s => s.trim() !== "");
+  const chipsOn = Object.keys(o.chips).filter(k => o.chips[k]);
+  const rowH = (hl.length || o.nfc) ? Math.max(o.nfc ? 11 : 0, hl.length * 5.6) : 0;
+  const subH = sl.length * 3.2;
+  const chipH = chipsOn.length ? 7 : 0;
+  const total = rowH + (subH ? 2 + subH : 0) + (chipH ? 2 + chipH : 0);
+  let y = (H - total - (o.foot ? 3 : 0)) / 2;
+  if (y < 3) y = 3;
+  x.fillStyle = o.ink; x.textAlign = "left"; x.textBaseline = "alphabetic";
+  if (rowH){
+    let tx = bl;
+    if (o.nfc){ waves(x, bl, y, 11, o.ink); tx = bl + 13; }
+    x.font = "800 5.3px Arial, Helvetica, sans-serif";
+    const off = (rowH - hl.length * 5.6) / 2;
+    hl.forEach((s, i) => x.fillText(s.trim().toUpperCase(), tx, y + off + 4.5 + i*5.6));
+    y += rowH;
+  }
+  if (subH){
+    y += 2;
+    x.font = "700 2.3px Arial, Helvetica, sans-serif";
+    sl.forEach((s, i) => x.fillText(s.trim().toUpperCase(), bl, y + 2.3 + i*3.2));
+    y += subH;
+  }
+  if (chipH){ y += 2; chipsOn.forEach((k, i) => chip(x, bl + 3.5 + i*8.6, y + 3.5, k, o.ink)); }
+  if (o.foot){
+    x.fillStyle = o.ink; x.globalAlpha = 0.85;
+    x.font = "600 2px Arial, Helvetica, sans-serif";
+    x.fillText(o.foot, bl, H - 3.6);
+    x.globalAlpha = 1;
+  }
+  if (logoImg){
+    const box = 11, k = Math.min(box/logoImg.width, box/logoImg.height);
+    const w = logoImg.width*k, h = logoImg.height*k;
+    x.drawImage(logoImg, br - w, 4 + (box - h)/2, w, h);
+  }
+  return c;
+}
+
+function fitDesign(img, mode){
+  const W = 1011, H = 638;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  const ir = img.width / img.height, cr = W / H;
+  if (mode === "fill"){
+    let sw, sh, sx, sy;
+    if (ir > cr){ sh = img.height; sw = sh * cr; sx = (img.width - sw) / 2; sy = 0; }
+    else { sw = img.width; sh = sw / cr; sx = 0; sy = (img.height - sh) / 2; }
+    x.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+  } else {
+    const t = document.createElement("canvas"); t.width = t.height = 1;
+    const tx = t.getContext("2d"); tx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+    const p = tx.getImageData(0, 0, 1, 1).data;
+    x.fillStyle = "rgb(" + p[0] + "," + p[1] + "," + p[2] + ")"; x.fillRect(0, 0, W, H);
+    const k = Math.min(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
+    x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  return c;
+}
+
+/* ---------- helpers ---------- */
+function baseUrl(){
+  let b = $("base").value.trim();
+  if (!/^https?:\/\//.test(b)) return null;
+  if (!b.endsWith("/")) b += "/";
+  return b;
+}
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8){ let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function withDpi(blob){
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  const chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4);
+  dv.setUint32(8, 11811); dv.setUint32(12, 11811); chunk[16] = 1;
+  dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const out = new Uint8Array(buf.length + 21);
+  out.set(buf.subarray(0, 33)); out.set(chunk, 33); out.set(buf.subarray(33), 54);
+  return new Blob([out], { type: "image/png" });
+}
+function saveBlob(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function download(canvas, name){
+  canvas.toBlob(async b => saveBlob(await withDpi(b), name + ".png"), "image/png");
+}
+const safe = s => String(s).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "qr";
+
+/* ---------- build ---------- */
+function make(){
+  $("err").textContent = ""; $("info").textContent = "";
+  if (typeof qrcode === "undefined"){ $("err").textContent = "QR library did not load. Check internet and reload."; return; }
+  const mode = $("mode").value, o = opts(), holder = $("sheets");
+  holder.innerHTML = ""; items = [];
+
+  if (mode === "cards"){
+    const b = baseUrl(); if (!b){ $("err").textContent = "Link must start with https://"; return; }
+    const start = Math.max(1, parseInt($("start").value) || 1);
+    const cv = parseInt($("count").value), count = Math.min(60, Math.max(0, isNaN(cv) ? 8 : cv));
+    for (let i = 0; i < count; i++){
+      const id = pad(start + i);
+      items.push({ kind:"gen", id, name:"card-" + id, canvas: drawCard(id, b + "?c=" + id, o) });
+    }
+    const notes = [];
+    mine.forEach((d, i) => {
+      items.push({ kind:"own", idx:i, id:"design-" + (i+1), name:"card-design-" + (i+1), canvas: fitDesign(d.img, $("fitmode").value) });
+      if (d.img.width < 900 || d.img.height < 560) notes.push("Design " + (i+1) + " is small (" + d.img.width + " x " + d.img.height + " px) and may print blurry.");
+    });
+    $("info").textContent = notes.join(" ");
+    const pages = Math.max(1, Math.ceil(items.length / 8));
+    for (let p = 0; p < pages; p++){
+      const page = document.createElement("div"); page.className = "page";
+      for (let s = 0; s < 8; s++){
+        const it = items[p*8 + s];
+        if (it){
+          const slot = document.createElement("div"); slot.className = "slot";
+          it.canvas.title = "Tap to download";
+          it.canvas.onclick = () => download(it.canvas, it.name);
+          slot.append(it.canvas);
+          if (it.kind === "own"){
+            const rm = document.createElement("button");
+            rm.className = "rm"; rm.type = "button"; rm.textContent = "\u00d7";
+            rm.onclick = () => { mine.splice(it.idx, 1); make(); };
+            slot.append(rm);
+          }
+          page.append(slot);
+        } else {
+          const t = document.createElement("div"); t.className = "add";
+          t.innerHTML = "+ Add design<small>auto-fits this slot</small>";
+          t.onclick = () => $("ownfile").click();
+          page.append(t);
+        }
+      }
+      holder.append(page);
+    }
+    $("one").value = start;
+  } else {
+    if (mode === "qrnum"){
+      const b = baseUrl(); if (!b){ $("err").textContent = "Link must start with https://"; return; }
+      const start = Math.max(1, parseInt($("start").value) || 1);
+      const cv = parseInt($("count").value), count = Math.min(60, Math.max(1, isNaN(cv) ? 8 : cv));
+      for (let i = 0; i < count; i++){
+        const id = pad(start + i);
+        items.push({ kind:"qr", name:"qr-" + id, label: o.showNum ? "No. " + id : "", canvas: drawQR(b + "?c=" + id, o) });
+      }
+      $("one").value = start;
+    } else {
+      const lines = $("links").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const bad = [];
+      lines.forEach((ln, i) => {
+        let label = "", url = ln;
+        const k = ln.indexOf("|");
+        if (k > -1){ label = ln.slice(0, k).trim(); url = ln.slice(k + 1).trim(); }
+        if (!/^https?:\/\//.test(url)){ bad.push(i + 1); return; }
+        items.push({ kind:"qr", name:"qr-" + safe(label || url.replace(/^https?:\/\//, "").slice(0, 30)), label, canvas: drawQR(url, o) });
+      });
+      if (bad.length) $("err").textContent = "Line " + bad.join(", ") + ": link must start with http:// or https://";
+      if (!items.length){ if (!bad.length) $("info").textContent = "Add at least one link above."; return; }
+    }
+    const sz = Math.min(10, Math.max(1.5, parseFloat($("qsize").value) || 3));
+    const hasLabel = items.some(it => it.label);
+    const cw = sz + 6, ch = sz + (hasLabel ? 10 : 6);
+    const cols = Math.max(1, Math.floor(190 / cw)), rows = Math.max(1, Math.floor(277 / ch));
+    layoutQ = { sz, cw, ch, cols, rows, cap: cols * rows, hasLabel };
+    const pages = Math.ceil(items.length / layoutQ.cap);
+    for (let p = 0; p < pages; p++){
+      const page = document.createElement("div"); page.className = "qpage";
+      page.style.gridTemplateColumns = "repeat(" + cols + "," + cw + "mm)";
+      page.style.gridAutoRows = ch + "mm";
+      items.slice(p * layoutQ.cap, (p + 1) * layoutQ.cap).forEach(it => {
+        const cell = document.createElement("div"); cell.className = "qcell";
+        it.canvas.style.width = sz + "mm"; it.canvas.style.height = sz + "mm";
+        it.canvas.title = "Tap to download";
+        it.canvas.onclick = () => download(it.canvas, it.name);
+        cell.append(it.canvas);
+        if (hasLabel){ const d = document.createElement("div"); d.textContent = it.label || ""; cell.append(d); }
+        page.append(cell);
+      });
+      holder.append(page);
+    }
+  }
+  fitZoom();
+}
+
+function downloadOne(){
+  $("err").textContent = "";
+  const mode = $("mode").value, o = opts();
+  const b = baseUrl(); if (!b){ $("err").textContent = "Link must start with https://"; return; }
+  const id = pad(Math.max(1, parseInt($("one").value) || 1));
+  if (mode === "cards") download(drawCard(id, b + "?c=" + id, o), "card-" + id);
+  else download(drawQR(b + "?c=" + id, o), "qr-" + id);
+}
+
+function downloadSheet(){
+  if (!items.length){ $("err").textContent = "Nothing to download yet."; return; }
+  const mm = 2480 / 210, mode = $("mode").value;
+  const cap = mode === "cards" ? 8 : layoutQ.cap, pages = Math.ceil(items.length / cap);
+  for (let p = 0; p < pages; p++){
+    const c = document.createElement("canvas"); c.width = 2480; c.height = 3508;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    for (let s = 0; s < cap; s++){
+      const it = items[p * cap + s]; if (!it) continue;
+      if (mode === "cards"){
+        const col = s % 2, row = Math.floor(s / 2);
+        x.drawImage(it.canvas, (17.4 + col * 89.6) * mm, (12 + row * 58) * mm, 85.6 * mm, 54 * mm);
+      } else {
+        const L = layoutQ, col = s % L.cols, row = Math.floor(s / L.cols);
+        const x0 = (210 - L.cols * L.cw) / 2 + col * L.cw + 3, y0 = 10 + row * L.ch + 3;
+        x.drawImage(it.canvas, x0 * mm, y0 * mm, L.sz * mm, L.sz * mm);
+        if (it.label){
+          x.fillStyle = "#000"; x.textAlign = "center"; x.font = "600 " + (3.2 * mm) + "px Arial, sans-serif";
+          x.fillText(it.label, (x0 + L.sz / 2) * mm, (y0 + L.sz + 4.2) * mm, L.sz * mm);
+        }
+      }
+    }
+    c.toBlob(async b => saveBlob(await withDpi(b), "sheet-" + (p + 1) + ".png"), "image/png");
+  }
+}
+
+function fitZoom(){
+  const base = (window.innerWidth - 20) / (210 * 3.7795);
+  const mult = parseFloat($("zoomsel").value) || 1;
+  document.documentElement.style.setProperty("--z", Math.min(1.5, Math.max(0.2, base * mult)));
+}
+
+/* ---------- mode and events ---------- */
+function applyMode(){
+  const m = $("mode").value;
+  document.querySelectorAll("[data-m]").forEach(e => {
+    e.style.display = e.dataset.m.split(",").includes(m) ? "" : "none";
+  });
+  $("qlogorow").style.display = (m !== "cards" && $("qlogo").value === "upload") ? "" : "none";
+  $("dlsheet").style.display = "";
+  $("shownum").parentNode.lastChild.textContent = m === "cards" ? " Show the number on the card (001, 002...)" : " Show the number under each QR (001, 002...)";
+}
+
+let timer;
+function later(){ clearTimeout(timer); timer = setTimeout(make, 250); }
+
+$("mode").onchange = () => { applyMode(); $("zoomsel").value = $("mode").value === "cards" ? "1" : "2"; make(); };
+$("zoomsel").onchange = fitZoom;
+$("theme").onchange = () => { if ($("theme").value !== "custom") applyTheme($("theme").value); make(); };
+KEYS.forEach(k => $(k).addEventListener("input", () => { $("theme").value = "custom"; later(); }));
+["head","sub","foot","layout","cg","cig","cwa","cme","cnfc","shownum","count","start","base","qsize","tint","logocol","links","fitmode"].forEach(id => {
+  $(id).addEventListener("input", later); $(id).addEventListener("change", later);
+});
+$("qlogo").onchange = () => { applyMode(); make(); };
+
+function readImg(file, cb){
+  const fr = new FileReader();
+  fr.onload = () => { const im = new Image(); im.onload = () => cb(im); im.src = fr.result; };
+  fr.readAsDataURL(file);
+}
+$("logo").onchange = e => { const f = e.target.files[0]; if (!f){ logoImg = null; make(); return; } readImg(f, im => { logoImg = im; make(); }); };
+$("qlogofile").onchange = e => { const f = e.target.files[0]; if (!f){ qLogoImg = null; make(); return; } readImg(f, im => { qLogoImg = im; make(); }); };
+$("addown").onclick = () => $("ownfile").click();
+$("clearown").onclick = () => { mine = []; make(); };
+$("ownfile").onchange = e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  let left = files.length;
+  files.forEach(f => readImg(f, im => { mine.push({ img: im, name: f.name }); if (--left === 0){ $("ownfile").value = ""; make(); } }));
+};
+$("go").onclick = make;
+$("dl").onclick = downloadOne;
+$("dlsheet").onclick = downloadSheet;
+$("print").onclick = () => { if (!$("sheets").children.length) make(); window.print(); };
+window.addEventListener("resize", fitZoom);
+window.addEventListener("load", () => { applyTheme("green"); applyMode(); make(); });
+</script>
+</body>
+</html>

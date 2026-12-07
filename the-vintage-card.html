@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a32">
+  <meta name="description" content="The Vintage, Patiala — clothes, shoes and accessories. Connect with us on Instagram or WhatsApp, save our contact, or leave a review.">
+  <title>The Vintage | Patiala</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy-950: #080f1e;
+      --navy-900: #101a32;
+      --navy-800: #172747;
+      --navy-700: #22365b;
+      --gold-100: #f5e8b8;
+      --gold-300: #dfc577;
+      --gold-500: #c9a653;
+      --gold-700: #8c6b2c;
+      --text: #f7f4eb;
+      --muted: #b9c2d2;
+      --line: rgba(223, 197, 119, .32);
+      --shadow: 0 28px 80px rgba(0, 0, 0, .5);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(49, 69, 107, .62), transparent 48%),
+        radial-gradient(ellipse at 4% 94%, rgba(130, 99, 41, .17), transparent 34%),
+        linear-gradient(145deg, #111d37 0%, var(--navy-950) 76%);
+    }
+
+    .stage {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 420px);
+      margin: auto;
+    }
+
+    .stage::before,
+    .stage::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .stage::before {
+      width: 180px;
+      height: 180px;
+      top: -84px;
+      right: -80px;
+      border: 1px solid rgba(223, 197, 119, .18);
+      transform: rotate(45deg);
+    }
+
+    .stage::after {
+      width: 120px;
+      height: 120px;
+      bottom: -53px;
+      left: -55px;
+      border: 1px solid rgba(223, 197, 119, .12);
+      transform: rotate(45deg);
+    }
+
+    .business-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px clamp(22px, 7vw, 34px) 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(67, 88, 130, .42), transparent 55%),
+        linear-gradient(155deg, rgba(28, 45, 77, .98), rgba(12, 21, 41, .99) 72%);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .09);
+      text-align: center;
+    }
+
+    .business-card::before {
+      position: absolute;
+      top: 0;
+      left: 12%;
+      width: 76%;
+      height: 2px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold-300), transparent);
+      opacity: .9;
+    }
+
+    .corner-mark {
+      position: absolute;
+      top: 20px;
+      right: -37px;
+      width: 112px;
+      height: 30px;
+      transform: rotate(45deg);
+      background: linear-gradient(90deg, transparent, rgba(201, 166, 83, .19), transparent);
+      border-top: 1px solid rgba(223, 197, 119, .24);
+      border-bottom: 1px solid rgba(223, 197, 119, .14);
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      width: 106px;
+      height: 94px;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, .25));
+    }
+
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--gold-300);
+      font-size: .66rem;
+      font-weight: 750;
+      letter-spacing: .22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--gold-300);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.55rem, 12vw, 3.45rem);
+      font-weight: 600;
+      letter-spacing: .055em;
+      line-height: .98;
+      text-transform: uppercase;
+      text-shadow: 0 2px 16px rgba(223, 197, 119, .11);
+    }
+
+    h1 span { display: block; }
+    h1 .the { margin-bottom: 4px; font-size: .61em; letter-spacing: .2em; }
+    h1 .vintage { font-size: 1em; letter-spacing: .025em; }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(100%, 270px);
+      margin: 20px auto 15px;
+      color: var(--gold-500);
+    }
+
+    .rule::before, .rule::after {
+      flex: 1;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--line));
+    }
+
+    .rule::after { transform: scaleX(-1); }
+    .rule span { font-size: .72rem; line-height: 1; }
+
+    .description {
+      max-width: 285px;
+      margin: 0 auto;
+      color: #e8e9eb;
+      font-size: .86rem;
+      font-weight: 650;
+      letter-spacing: .055em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 13px 0 23px;
+      color: var(--muted);
+      font-size: .87rem;
+      letter-spacing: .025em;
+    }
+
+    .location svg { width: 15px; height: 15px; color: var(--gold-300); }
+
+    .section-label {
+      margin: 0 0 11px;
+      color: #aeb8c9;
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .actions { display: grid; gap: 10px; }
+
+    .action {
+      position: relative;
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 15px;
+      border: 1px solid rgba(223, 197, 119, .3);
+      border-radius: 14px;
+      color: var(--text);
+      background: linear-gradient(120deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .025));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action:hover {
+      transform: translateY(-1px);
+      border-color: rgba(223, 197, 119, .72);
+      background: linear-gradient(120deg, rgba(223, 197, 119, .15), rgba(255, 255, 255, .045));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+    }
+
+    .action:active { transform: scale(.99); }
+    .action:focus-visible { outline: 3px solid var(--gold-100); outline-offset: 3px; }
+
+    .action-icon {
+      display: grid;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(223, 197, 119, .24);
+      border-radius: 10px;
+      color: var(--gold-300);
+      background: rgba(201, 166, 83, .09);
+    }
+
+    .action-icon svg { width: 20px; height: 20px; }
+    .action-copy { display: grid; gap: 2px; min-width: 0; }
+    .action-title { font-size: .9rem; font-weight: 700; letter-spacing: .015em; }
+    .action-subtitle { color: var(--muted); font-size: .7rem; line-height: 1.2; }
+    .action-arrow { margin-left: auto; color: rgba(223, 197, 119, .76); font-size: 1.2rem; }
+
+    .save-button { width: 100%; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 21px 0 0;
+      color: #aeb8c9;
+      font-size: .7rem;
+      letter-spacing: .07em;
+    }
+
+    .nfc { width: 21px; height: 21px; color: var(--gold-300); }
+
+    #note {
+      min-height: 1.25em;
+      margin: 10px 0 0;
+      color: var(--gold-100);
+      font-size: .77rem;
+    }
+
+    @media (max-width: 360px) {
+      body { padding-right: 12px; padding-left: 12px; }
+      .business-card { padding: 24px 19px 20px; border-radius: 24px; }
+      .brand-mark { width: 94px; height: 83px; }
+      .location { margin-bottom: 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <article class="business-card" aria-label="The Vintage digital business card">
+      <span class="corner-mark" aria-hidden="true"></span>
+
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 140 112" role="img">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5e8b8" />
+              <stop offset=".55" stop-color="#c9a653" />
+              <stop offset="1" stop-color="#8c6b2c" />
+            </linearGradient>
+          </defs>
+          <path d="M70 34v-8a8 8 0 1 1 9 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          <path d="M70 36L14 76q-8 6-3 11 3 3 8 3h102q5 0 8-3 5-5-3-11z" fill="#fff" />
+          <path d="M44 62l18-13 8 20 8-20 18 13-12 20-14 14-14-14z" fill="url(#gold)" stroke="#101a32" stroke-width="2" stroke-linejoin="round" />
+          <path d="M70 69v24" stroke="#101a32" stroke-width="2" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">A little something vintage</p>
+      <h1><span class="the">The</span><span class="vintage">Vintage</span></h1>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <p class="description">Clothes <span aria-hidden="true">·</span> Shoes <span aria-hidden="true">·</span> Accessories</p>
+      <p class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        Patiala, Punjab
+      </p>
+
+      <p class="section-label">Connect with us</p>
+      <div class="actions">
+        <a class="action" href="https://www.instagram.com/thevintage_patiala" target="_blank" rel="noopener noreferrer" aria-label="Visit The Vintage on Instagram">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.8" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <span class="action-copy"><span class="action-title">Instagram</span><span class="action-subtitle">@thevintage_patiala</span></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="action" href="https://wa.me/917814337122" target="_blank" rel="noopener noreferrer" aria-label="Chat with The Vintage on WhatsApp">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4.1A8 8 0 1 1 20 11.7Z"/><path d="M9 8.2c-.3 2.5 1.9 5.3 5 6.1l1.2-1.2-1.6-1.1-.8.7c-1-.5-1.8-1.3-2.1-2.2l.7-.8-1.1-1.6z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="action-copy"><span class="action-title">WhatsApp</span><span class="action-subtitle">Chat with our store</span></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </a>
+
+        <button class="action save-button" id="save" type="button">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.4-3.5 3-5.5 7-5.5s6.6 2 7 5.5"/><path d="M18 4.5v5M15.5 7h5"/></svg></span>
+          <span class="action-copy"><span class="action-title">Save Contact</span><span class="action-subtitle">Add The Vintage to your contacts</span></span>
+          <span class="action-arrow" aria-hidden="true">↓</span>
+        </button>
+
+        <a class="action" href="https://maps.app.goo.gl/n5NVGbWSFFoete3L6" target="_blank" rel="noopener noreferrer" aria-label="Leave The Vintage a Google review">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37ZM12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.05.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.06v2.6A10 10 0 0 0 12 22Zm-5.59-8.09A6 6 0 0 1 6.1 12c0-.66.11-1.3.31-1.91v-2.6H3.06A10 10 0 0 0 2 12c0 1.62.39 3.16 1.06 4.51l3.35-2.6ZM12 5.97c1.47 0 2.79.5 3.82 1.5l2.87-2.87C16.95 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.49l3.35 2.6C7.2 7.73 9.4 5.97 12 5.97Z"/></svg></span>
+          <span class="action-copy"><span class="action-title">Google Review</span><span class="action-subtitle">Tell us how we did</span></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <p class="card-footer">
+        <svg class="nfc" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 11c3 2.8 3 7.2 0 10"/><path d="M13 7c5.5 5 5.5 13 0 18"/><path d="M19 3c8 7 8 19 0 26"/></svg>
+        <span>THANK YOU FOR SHOPPING LOCAL</span>
+      </p>
+      <p id="note" role="status" aria-live="polite"></p>
+    </article>
+  </main>
+
+  <script>
+    const contact = {
+      name: "The Vintage",
+      phone: "+917814337122",
+      instagram: "https://www.instagram.com/thevintage_patiala"
+    };
+    const note = document.getElementById("note");
+
+    function makeVCard() {
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:" + contact.name + ";;;;",
+        "FN:" + contact.name,
+        "ORG:" + contact.name,
+        "X-ABShowAs:COMPANY",
+        "TEL;TYPE=CELL,VOICE:" + contact.phone,
+        "URL:" + contact.instagram,
+        "END:VCARD"
+      ].join("\r\n");
+    }
+
+    document.getElementById("save").addEventListener("click", () => {
+      const blob = new Blob([makeVCard()], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "The-Vintage.vcf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      note.textContent = "Contact downloaded. Open it to save The Vintage.";
+    });
+
+    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+      note.textContent = "For the best experience, open this page in your browser.";
+    }
+  </script>
+</body>
+</html>

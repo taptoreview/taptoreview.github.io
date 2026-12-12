@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu</title>
+<style>
+:root{--bg:#fbf6ee;--card:#ffffff;--ink:#2b2118;--mut:#7a6a5a;--acc:#b5532a;--accink:#ffffff;--line:#eadfce}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{padding:calc(26px + env(safe-area-inset-top,0px)) 18px 14px;text-align:center}
+h1{margin:0;font:700 1.9rem/1.1 Georgia,"Times New Roman",serif}
+.tag{margin:6px 0 0;color:var(--mut);font-size:.92rem}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.srow{display:flex;gap:8px}
+.srow input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.veg{font:inherit;font-size:.82rem;font-weight:700;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.veg[aria-pressed="true"]{background:#1f8a3b;border-color:#1f8a3b;color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none}
+.chips a:active{background:var(--acc);color:var(--accink)}
+main{max-width:640px;margin:0 auto;padding:6px 14px}
+section{scroll-margin-top:118px}
+h2{margin:22px 4px 8px;font:700 1.15rem Georgia,serif;color:var(--acc)}
+.item{display:flex;gap:12px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.item.sold{opacity:.55}
+.dot{flex:none;width:14px;height:14px;margin-top:5px;border:1.5px solid;border-radius:3px;display:grid;place-items:center}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.v{color:#1f8a3b}.dot.n{color:#c0392b}
+.info{flex:1;min-width:0}
+.name{font-weight:700}
+.desc{margin-top:2px;color:var(--mut);font-size:.86rem}
+.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fde9d9;color:var(--acc);font-size:.68rem;font-weight:800;vertical-align:middle}
+.price{flex:none;font-weight:800;white-space:nowrap}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.note{text-align:center;color:var(--mut);font-size:.8rem;margin:20px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar a{flex:1;display:grid;place-items:center;min-height:48px;border-radius:999px;font-weight:800;font-size:.9rem;text-decoration:none;border:1px solid var(--acc);color:var(--acc);background:transparent}
+.bar a.main{background:var(--acc);color:var(--accink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ========== HOW TO ADD A RESTAURANT ==========
+   1. Copy the whole "demo" block below and paste it under the last one.
+   2. Change the key (e.g. "bluecafe") and fill in the details.
+   3. Their menu link is:  menu.html?r=bluecafe
+   Item: { n:"Name", p:price, v:1 (veg) or 0 (non-veg), d:"short text", tag:"Bestseller", sold:true }
+   Leave v out for items that are neither (drinks, desserts).
+   Only add a restaurant's real menu with the owner's permission.
+   Themes: warm, dark, fresh
+   ============================================== */
+const THEMES = {
+  warm:  { bg:"#fbf6ee", card:"#ffffff", ink:"#2b2118", mut:"#7a6a5a", acc:"#b5532a", accink:"#ffffff", line:"#eadfce" },
+  dark:  { bg:"#14120f", card:"#1e1b16", ink:"#f2e8d0", mut:"#a59a82", acc:"#d4af37", accink:"#14120f", line:"#332e24" },
+  fresh: { bg:"#f4faf5", card:"#ffffff", ink:"#16301f", mut:"#5d7867", acc:"#1f8a3b", accink:"#ffffff", line:"#d9ebde" }
+};
+
+const MENUS = {
+  demo: {
+    name: "Demo Cafe",
+    tagline: "Sample menu (dishes and prices are examples)",
+    theme: "warm",
+    wa: "9999999999",
+    call: "9999999999",
+    review: "",
+    note: "Prices are examples only.",
+    categories: [
+      { name: "Starters", items: [
+        { n: "Paneer Tikka", p: 220, v: 1, d: "Smoky cottage cheese cubes with mint chutney", tag: "Bestseller" },
+        { n: "Veg Spring Rolls", p: 160, v: 1, d: "Crispy rolls with sweet chilli dip" },
+        { n: "Chicken Tikka", p: 260, v: 0, d: "Tandoor-grilled, served with onion rings" }
+      ]},
+      { name: "Main Course", items: [
+        { n: "Dal Makhani", p: 210, v: 1, d: "Slow cooked black lentils, butter and cream" },
+        { n: "Butter Chicken", p: 300, v: 0, d: "Creamy tomato gravy", tag: "Chef's pick" },
+        { n: "Veg Biryani", p: 190, v: 1, d: "Fragrant rice with vegetables and raita", sold: true }
+      ]},
+      { name: "Drinks", items: [
+        { n: "Masala Chai", p: 40 },
+        { n: "Cold Coffee", p: 120, d: "Thick and chilled" },
+        { n: "Fresh Lime Soda", p: 70 }
+      ]},
+      { name: "Desserts", items: [
+        { n: "Gulab Jamun (2 pcs)", p: 70, v: 1 },
+        { n: "Brownie with Ice Cream", p: 150, v: 1, tag: "Bestseller" }
+      ]}
+    ]
+  }
+};
+
+/* ========== no need to edit below ========== */
+const app = document.getElementById("app");
+const key = new URLSearchParams(location.search).get("r") || "demo";
+const M = MENUS[key];
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const digits = s => String(s || "").replace(/\D/g, "");
+
+if (!M){
+  app.append(el("p", "empty", "Menu not found. Please check the link."));
+} else {
+  const t = THEMES[M.theme] || THEMES.warm, r = document.documentElement.style;
+  Object.keys(t).forEach(k => r.setProperty("--" + k, t[k]));
+  document.title = M.name + " - Menu";
+
+  const head = el("header");
+  head.append(el("h1", "", M.name));
+  if (M.tagline) head.append(el("p", "tag", M.tagline));
+  app.append(head);
+
+  const tools = el("div", "tools");
+  const srow = el("div", "srow");
+  const search = el("input"); search.type = "search"; search.placeholder = "Search dishes"; search.setAttribute("aria-label", "Search dishes");
+  const veg = el("button", "veg", "Veg only"); veg.type = "button"; veg.setAttribute("aria-pressed", "false");
+  srow.append(search, veg);
+  const chips = el("nav", "chips"); chips.setAttribute("aria-label", "Categories");
+  M.categories.forEach((c, i) => {
+    const a = el("a", "", c.name); a.href = "#cat" + i; chips.append(a);
+  });
+  tools.append(srow, chips);
+  app.append(tools);
+
+  const main = el("main");
+  const sections = [];
+  M.categories.forEach((c, i) => {
+    const sec = el("section"); sec.id = "cat" + i;
+    sec.append(el("h2", "", c.name));
+    const rows = [];
+    c.items.forEach(it => {
+      const row = el("div", "item" + (it.sold ? " sold" : ""));
+      if (it.v === 1 || it.v === 0){
+        const d = el("span", "dot " + (it.v === 1 ? "v" : "n")); d.setAttribute("role", "img"); d.setAttribute("aria-label", it.v === 1 ? "Vegetarian" : "Non vegetarian");
+        row.append(d);
+      }
+      const info = el("div", "info");
+      const nm = el("div", "name", it.n);
+      if (it.tag) nm.append(el("span", "badge", it.tag));
+      info.append(nm);
+      if (it.d) info.append(el("div", "desc", it.d));
+      if (it.sold) info.append(el("div", "desc", "Not available today"));
+      row.append(info, el("div", "price", "\u20B9" + it.p));
+      sec.append(row);
+      rows.push({ row, text: (it.n + " " + (it.d || "")).toLowerCase(), v: it.v });
+    });
+    main.append(sec);
+    sections.push({ sec, rows });
+  });
+  const empty = el("p", "empty", "No dishes found."); empty.hidden = true;
+  main.append(empty);
+  if (M.note) main.append(el("p", "note", M.note));
+  app.append(main);
+
+  function filter(){
+    const q = search.value.trim().toLowerCase(), onlyVeg = veg.getAttribute("aria-pressed") === "true";
+    let any = false;
+    sections.forEach(s => {
+      let shown = 0;
+      s.rows.forEach(r => {
+        const ok = (!q || r.text.includes(q)) && (!onlyVeg || r.v === 1);
+        r.row.hidden = !ok; if (ok) shown++;
+      });
+      s.sec.hidden = shown === 0; if (shown) any = true;
+    });
+    empty.hidden = any;
+  }
+  search.addEventListener("input", filter);
+  veg.onclick = () => { veg.setAttribute("aria-pressed", veg.getAttribute("aria-pressed") === "true" ? "false" : "true"); filter(); };
+
+  const bar = el("div", "bar");
+  if (M.wa){
+    const a = el("a", "main", "Order on WhatsApp");
+    a.href = "https://wa.me/91" + digits(M.wa) + "?text=" + encodeURIComponent("Hi, I would like to order from " + M.name + ".");
+    a.target = "_blank"; a.rel = "noopener"; bar.append(a);
+  }
+  if (M.call){ const a = el("a", "", "Call"); a.href = "tel:+91" + digits(M.call); bar.append(a); }
+  if (M.review){ const a = el("a", "", "Review us"); a.href = M.review; a.target = "_blank"; a.rel = "noopener"; bar.append(a); }
+  if (bar.children.length) app.append(bar);
+}
+</script>
+</body>
+</html>

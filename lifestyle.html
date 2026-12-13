@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0907">
+<title>Life Style Collection</title>
+<style>
+:root{--g1:#f1d796;--g2:#d9b25f;--g3:#8f6d2a;--ink:#14100a}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--g1);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% 0%,#241c0e 0%,#0e0c08 52%,#050504 100%) fixed;display:flex;justify-content:center;padding:34px 22px;padding-top:calc(46px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.fr{position:fixed;pointer-events:none;border:1px solid var(--g2);z-index:0}
+.f1{inset:10px;border-radius:18px;border-width:1.5px}
+.f2{inset:16px;border-radius:12px;opacity:.55}
+.cn{position:fixed;width:34px;height:34px;z-index:0;pointer-events:none}
+.cn.tl{top:12px;left:12px}.cn.tr{top:12px;right:12px;transform:scaleX(-1)}
+.cn.bl{bottom:12px;left:12px;transform:scaleY(-1)}.cn.br{bottom:12px;right:12px;transform:scale(-1,-1)}
+main{position:relative;z-index:1;width:min(300px,76vw);text-align:center}
+.logo{position:relative;width:170px;height:170px;margin:0 auto 12px}
+.logo svg,.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo img{display:none;object-fit:contain}
+.mono{font:italic 700 62px/1 "Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",Georgia,serif}
+h1{margin:0;font:700 1.9rem/1.1 Georgia,"Times New Roman",serif;background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:var(--g2);-webkit-text-fill-color:transparent}
+h1 span{display:block}
+.tag{margin:12px 0 22px;font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--g2)}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:11px;padding:10px 14px 10px 54px;border:1px solid var(--g2);border-radius:999px;background:rgba(217,178,95,.07);color:var(--g1);font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn svg{position:absolute;left:18px;top:50%;width:26px;height:26px;transform:translateY(-50%);color:var(--g2)}
+.btn small{margin-left:6px;font-size:.7rem;font-weight:500;letter-spacing:.03em;text-transform:none;opacity:.8}
+.btn:hover{background:rgba(217,178,95,.15)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:3px solid var(--g1);outline-offset:3px}
+.sec{margin:24px 0 2px;display:flex;align-items:center;gap:10px;font:700 .66rem system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--g2)}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g3),transparent)}
+.tap{margin:28px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:.76rem;letter-spacing:.3em;text-transform:uppercase}
+.tap svg{width:26px;height:26px}
+#note{margin:14px 0 0;min-height:1.3em;font-size:.86rem;color:var(--g1)}
+</style>
+</head>
+<body>
+<div class="fr f1" aria-hidden="true"></div>
+<div class="fr f2" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="corner" viewBox="0 0 34 34" fill="none" stroke="#d9b25f" stroke-width="1.2" stroke-linecap="round">
+    <path d="M3 28C3 14 14 3 28 3"/><path d="M8 28C8 17 17 8 28 8"/><path d="M3 3l9 9"/><path d="M13 3c0 5-4 9-9 9"/>
+  </symbol>
+</svg>
+<svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
+
+<main>
+  <div class="logo">
+    <svg id="lgs" viewBox="-100 -100 200 200" role="img" aria-label="Life Style Collection logo">
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d796"/><stop offset=".55" stop-color="#d9b25f"/><stop offset="1" stop-color="#8f6d2a"/></linearGradient></defs>
+      <g fill="url(#gg)"><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(0)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(18)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(36)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(54)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(72)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(90)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(108)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(126)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(144)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(162)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(180)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(198)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(216)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(234)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(252)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(270)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(288)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(306)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(324)"/><path d="M0 -60C7 -68 7 -77 0 -84C-7 -77 -7 -68 0 -60Z" transform="rotate(342)"/></g>
+      <g fill="url(#gg)"><circle cx="0" cy="-66" r="2.6" transform="rotate(9)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(27)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(45)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(63)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(81)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(99)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(117)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(135)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(153)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(171)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(189)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(207)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(225)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(243)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(261)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(279)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(297)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(315)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(333)"/><circle cx="0" cy="-66" r="2.6" transform="rotate(351)"/></g>
+      <g fill="none" stroke="url(#gg)" stroke-width="1.6" stroke-linecap="round"><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(9)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(27)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(45)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(63)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(81)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(99)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(117)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(135)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(153)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(171)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(189)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(207)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(225)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(243)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(261)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(279)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(297)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(315)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(333)"/><path d="M0 -58C5 -61 8 -66 4 -70" transform="rotate(351)"/></g>
+      <circle r="56" fill="none" stroke="url(#gg)" stroke-width="2.4"/>
+      <circle r="50" fill="#0a0907" stroke="url(#gg)" stroke-width="1"/>
+      <text class="mono" x="0" y="20" text-anchor="middle" fill="url(#gg)">LS</text>
+    </svg>
+    <img id="lgi" src="lifestyle-logo.png" alt="Life Style Collection logo" onload="this.style.display='block';document.getElementById('lgs').style.display='none'" onerror="this.remove()">
+  </div>
+  <h1><span>Life Style</span><span>Collection</span></h1>
+  <p class="tag">A Multi Brand Showroom</p>
+
+  <a class="btn" href="tel:+919988090396">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M9 4h5l2 7-3 2c1.6 3.2 3.8 5.4 7 7l2-3 7 2v5c0 1.7-1.3 3-3 3C14 27 5 18 5 7c0-1.7 1.3-3 3-3z"/></svg>
+    Call <small>99880 90396</small>
+  </a>
+
+  <a class="btn" href="https://wa.me/919988090396" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M16 4C9.4 4 4 9.2 4 15.7c0 2.3.7 4.4 1.9 6.2L4.5 28l6.3-1.6c1.5.8 3.3 1.3 5.2 1.3 6.6 0 12-5.2 12-11.7S22.6 4 16 4z"/><path d="M11.5 10.5c-.4 3.8 2.9 8.2 7.7 9.5l1.8-1.8-2.4-1.7-1.2 1c-1.5-.7-2.7-1.9-3.3-3.4l1-1.2-1.7-2.4z" fill="currentColor" stroke="none"/></svg>
+    WhatsApp
+  </a>
+
+  <a class="btn" href="https://maps.app.goo.gl/SrNJ55jHTi4pdk549" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C10.5 3 7 7 7 12c0 7 9 17 9 17s9-10 9-17c0-5-3.5-9-9-9zm0 12a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    Maps &amp; Reviews
+  </a>
+
+  <div class="sec">Instagram</div>
+  <a class="btn" id="ig-women" href="#" role="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>Women</a>
+  <a class="btn" id="ig-men" href="#" role="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>Men</a>
+  <a class="btn" id="ig-kids" href="#" role="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>Kids</a>
+
+  <div class="tap">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#d9b25f" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8 14c4 3.5 4 8.5 0 12"/><path d="M15 9c7 6 7 16 0 22"/><path d="M22 4c10 8.5 10 23.5 0 32"/></svg>
+    Tap &middot; Scan
+  </div>
+  <p id="note" role="status"></p>
+</main>
+
+<script>
+// Paste the Instagram links here when ready, e.g. women: "https://www.instagram.com/yourpage"
+const INSTA = {
+  women: "",
+  men:   "",
+  kids:  ""
+};
+
+const note = document.getElementById("note");
+Object.keys(INSTA).forEach(k => {
+  const a = document.getElementById("ig-" + k);
+  const url = INSTA[k];
+  if (/^https?:\/\//.test(url)) {
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("role");
+  } else {
+    a.onclick = e => { e.preventDefault(); note.textContent = "Instagram link coming soon."; };
+  }
+});
+</script>
+</body>
+</html>
